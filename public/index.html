@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SOPHIE BOUTIQUE - Descubre tu estilo.">
+  <title>SOPHIE BOUTIQUE | Descubre tu estilo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="topbar">NUEVA TEMPORADA · DESCUBRE TU ESTILO</div>
+  <header class="site-header">
+    <a class="logo" href="#"><span>SOPHIE</span><small>BOUTIQUE</small></a>
+    <nav class="main-nav">
+      <a href="#catalogo">Tienda</a>
+      <a href="#catalogo" data-nav-category="Mujer">Mujer</a>
+      <a href="#catalogo" data-nav-category="Hombre">Hombre</a>
+      <a href="#catalogo" data-nav-category="Vestidos">Vestidos</a>
+    </nav>
+    <button class="cart-button" id="openCart" aria-label="Abrir carrito">Bolsa <span id="cartCount">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">ESTILO QUE HABLA POR TI</p>
+        <h1>Descubre<br><em>tu estilo.</em></h1>
+        <p>Prendas seleccionadas para acompañarte en cada momento.</p>
+        <a class="primary-button" href="#catalogo">Explorar colección</a>
+      </div>
+      <div class="hero-image" role="img" aria-label="Moda femenina elegante"></div>
+    </section>
+
+    <section class="catalog-section" id="catalogo">
+      <div class="section-heading">
+        <p class="eyebrow">NUESTRA SELECCIÓN</p>
+        <h2>Encuentra tus favoritos</h2>
+        <p>Explora prendas y accesorios para tu estilo.</p>
+      </div>
+
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="Buscar prendas..." aria-label="Buscar productos">
+        <select id="categoryFilter" aria-label="Filtrar por categoría">
+          <option value="">Todas las categorías</option>
+        </select>
+        <select id="sortFilter" aria-label="Ordenar productos">
+          <option value="recent">Más recientes</option>
+          <option value="low">Precio: menor a mayor</option>
+          <option value="high">Precio: mayor a menor</option>
+          <option value="name">Nombre: A-Z</option>
+        </select>
+      </div>
+
+      <div id="categoryChips" class="category-chips"></div>
+      <p id="resultMessage" class="result-message" aria-live="polite">Cargando productos...</p>
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="logo footer-logo" href="#"><span>SOPHIE</span><small>BOUTIQUE</small></a>
+    <p>Descubre tu estilo.</p>
+    <small>© <span id="year"></span> SOPHIE BOUTIQUE. Todos los derechos reservados.</small>
+  </footer>
+
+  <div class="overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de compras">
+    <div class="drawer-heading">
+      <h2>Tu bolsa</h2>
+      <button id="closeCart" class="icon-button" aria-label="Cerrar carrito">×</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-bottom">
+      <div class="total-line"><span>Total</span><strong id="cartTotal">S/ 0.00</strong></div>
+      <button id="whatsappOrder" class="primary-button full-button">Pedir por WhatsApp</button>
+      <p class="small-note">El pedido se confirmará por WhatsApp.</p>
+    </div>
+  </aside>
+
+  <dialog id="productDialog" class="product-dialog">
+    <button class="dialog-close" id="closeProduct" aria-label="Cerrar">×</button>
+    <div id="productDetail"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>

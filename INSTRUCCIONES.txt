@@ -1,0 +1,41 @@
+SOPHIE BOUTIQUE - INSTALACIÓN
+
+IMPORTANTE:
+Este proyecto está preparado para las columnas que se han indicado:
+productos: id_producto, id_categoria, Codigo, nombre, descripcion, precio,
+precio_oferta, Imagen, estado, fecha_registro
+categorias: ID, nombre, Activo
+
+1. Instala Node.js LTS desde https://nodejs.org/
+2. Descomprime esta carpeta.
+3. Abre una terminal dentro de la carpeta SOPHIE_BOUTIQUE.
+4. Ejecuta: npm install
+5. Copia .env.example y renombra la copia a .env
+6. Edita .env con la contraseña real de MySQL.
+   DB_NAME debe ser sophie_boutique.
+   Cambia ADMIN_PASSWORD, SESSION_SECRET y WHATSAPP_NUMBER.
+   WHATSAPP_NUMBER debe llevar código de país y solo números.
+   Ejemplo de Perú: 51987654321
+7. Ejecuta: npm start
+8. Abre: http://localhost:3000
+9. Administración: http://localhost:3000/admin.html
+
+NO compartas el archivo .env ni publiques tus claves.
+
+Si tu tabla productos no tiene exactamente las columnas indicadas,
+el servidor mostrará un error SQL. En ese caso, envía una captura del
+resultado de DESCRIBE productos y DESCRIBE categorias para adaptar el código.
+
+SEGURIDAD ANTES DE PUBLICAR:
+- Cambia las claves de ejemplo.
+- Configura HTTPS.
+- Para producción, usa almacenamiento persistente de sesiones en MySQL/Redis
+  (express-session MemoryStore es solo para pruebas).
+- No expongas MySQL directamente a Internet.
+- Configura copias de seguridad.
+- El panel usa autenticación de sesión básica; debe reforzarse antes de
+  manejar pagos o datos personales de clientes.
+
+IMÁGENES:
+El formulario de administración guarda imágenes en /uploads.
+El hosting debe permitir escritura persistente en esa carpeta.
