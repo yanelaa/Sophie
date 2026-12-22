@@ -1,0 +1,52 @@
+{
+    "version": 1,
+    "connectionTags": {},
+    "connections": [
+        {
+            "dbType": "MySQL",
+            "caption": "SHOPIE LOCAL",
+            "description": "base de datos de mi tienda",
+            "options": {
+                "scheme": "mysql",
+                "host": "localhost",
+                "port": 3306,
+                "user": "root",
+                "ssl-mode": "PREFERRED",
+                "compression-level": 3,
+                "connect-timeout": 15000
+            },
+            "folderPath": "/",
+            "settings": {
+                "authenticationHints": {
+                    "factors": [
+                        "password"
+                    ]
+                }
+            },
+            "tags": []
+        },
+        {
+            "dbType": "MySQL",
+            "caption": "BASILIA",
+            "description": "base de datos tienda",
+            "options": {
+                "scheme": "mysql",
+                "host": "localhost",
+                "port": 3306,
+                "user": "root",
+                "ssl-mode": "PREFERRED",
+                "compression-level": 3,
+                "connect-timeout": 15000
+            },
+            "folderPath": "/",
+            "settings": {
+                "authenticationHints": {
+                    "factors": [
+                        "password"
+                    ]
+                }
+            },
+            "tags": []
+        }
+    ]
+}
