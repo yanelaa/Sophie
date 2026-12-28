@@ -8,6 +8,7 @@ const path = require("path");
 const fs = require("fs");
 
 const app = express();
+app.set("trust proxy",1);
 const PORT = Number(process.env.PORT || 3000);
 
 const pool = mysql.createPool({
@@ -28,10 +29,11 @@ app.use(session({
   secret: process.env.SESSION_SECRET || "CAMBIA-ESTA-CLAVE-ANTES-DE-PUBLICAR",
   resave: false,
   saveUninitialized: false,
+  proxy:true,
   cookie: {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: "auto",
     maxAge: 1000 * 60 * 60 * 8
   }
 }));
